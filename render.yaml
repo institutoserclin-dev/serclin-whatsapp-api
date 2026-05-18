@@ -2,16 +2,18 @@ services:
   - type: web
     name: serclin-evolution-api
     plan: free
-    env: docker
+    runtime: image # Alterado para aceitar a imagem direta do Docker Hub
     image: atendai/evolution-api:latest
     envVars:
       - key: SERVER_URL
         value: https://serclin-evolution-api.onrender.com
+      - key: PORT
+        value: "8080"
       - key: API_VERSION
         value: v1
       - key: AUTH_AUTHENTICATION_API_KEY
         value: SerClinApiKeyMaster2026
       - key: DATABASE_ENABLED
         value: "false"
-      - key: PORT
-        value: "8080"
+      - key: DATABASE_PROVIDER
+        value: sqlite # O ingrediente que faltava para matar o erro!
