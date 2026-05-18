@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: serclin-evolution-api
+    env: docker
+    repo: https://github.com/EvolutionAPI/evolution-api.git
+    branch: main
+    plan: free
+    envVars:
+      - key: SERVER_URL
+        sync: false
+      - key: API_VERSION
+        value: v1
+      - key: AUTH_AUTHENTICATION_API_KEY
+        value: SerClinApiKeyMaster2026
+      - key: DATABASE_ENABLED
+        value: "false"
