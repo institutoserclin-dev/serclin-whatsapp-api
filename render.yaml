@@ -1,16 +1,17 @@
 services:
   - type: web
     name: serclin-evolution-api
-    env: docker
-    repo: https://github.com/EvolutionAPI/evolution-api.git
-    branch: main
     plan: free
+    env: docker
+    image: atendai/evolution-api:latest
     envVars:
       - key: SERVER_URL
-        sync: false
+        value: https://serclin-evolution-api.onrender.com
       - key: API_VERSION
         value: v1
       - key: AUTH_AUTHENTICATION_API_KEY
         value: SerClinApiKeyMaster2026
       - key: DATABASE_ENABLED
         value: "false"
+      - key: PORT
+        value: "8080"
